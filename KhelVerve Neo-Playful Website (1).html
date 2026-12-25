@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KhelVerve | Screen-Free Weekend Playground Inside Your Community</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (joyful rounded headings) & Plus Jakarta Sans (crisp body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFBF2',
+                        ink: '#1E293B',
+                        coral: '#FF6B4A',
+                        sun: '#FFD166',
+                        mint: '#06D6A0',
+                        lilac: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ========== GLOBAL NEO-PLAYFUL EDITORIAL THEME ========== */
+        body {
+            background-color: #FFFBF2;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        /* Dotted notebook-paper texture for hero */
+        .hero-dots {
+            background-color: #FFFBF2;
+            background-image: radial-gradient(rgba(30, 41, 59, 0.14) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+        }
+
+        /* Tactile 3D Pill Buttons */
+        .btn-3d {
+            border: 2.5px solid #1E293B;
+            box-shadow: 0 5px 0 #1E293B;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+        }
+        .btn-3d:hover {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #1E293B;
+        }
+        .btn-3d:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #1E293B;
+        }
+
+        /* Tactile Editorial Card */
+        .neo-card {
+            border: 2.5px solid #1E293B;
+            box-shadow: 6px 6px 0 #1E293B;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .neo-card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 9px 9px 0 #1E293B;
+        }
+
+        /* Gentle Floating Animations */
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        @keyframes floatAlt {
+            0%, 100% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-8px) rotate(-1.5deg); }
+        }
+        @keyframes bounceBall {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-1 { animation: floatY 4.6s ease-in-out infinite; }
+        .float-2 { animation: floatAlt 5.2s ease-in-out infinite 0.5s; }
+        .float-3 { animation: floatY 4.2s ease-in-out infinite 1s; }
+        .bounce-ball { animation: bounceBall 1.8s ease-in-out infinite; }
+
+        /* Infinite Smooth Marquee Ticker */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Range Slider for Estimator */
+        input[type="range"].neo-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            background: #FFE7A8;
+            border: 2.5px solid #1E293B;
+            outline: none;
+        }
+        input[type="range"].neo-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FF6B4A;
+            border: 3px solid #1E293B;
+            box-shadow: 0 3px 0 #1E293B;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].neo-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        input[type="range"].neo-slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FF6B4A;
+            border: 3px solid #1E293B;
+            box-shadow: 0 3px 0 #1E293B;
+            cursor: pointer;
+        }
+
+        /* Smooth FAQ Accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 240px;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sun selection:text-ink">
+
+    <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b-2 border-ink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo with Bouncing Ball Icon -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="relative w-11 h-11 rounded-2xl bg-sun border-2 border-ink shadow-[0_3px_0_#1E293B] flex items-center justify-center">
+                        <span class="bounce-ball w-5 h-5 rounded-full bg-coral border-2 border-ink block"></span>
+                    </div>
+                    <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">
+                        Khel<span class="text-coral">Verve</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm lg:text-base text-ink/80">
+                    <a href="#activities" class="hover:text-coral transition-colors">Activities</a>
+                    <a href="#timeline" class="hover:text-coral transition-colors">Sample Schedule</a>
+                    <a href="#pricing" class="hover:text-coral transition-colors">Pricing</a>
+                    <a href="#faq" class="hover:text-coral transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Desktop Tactile CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="btn-3d bg-coral hover:bg-[#ff5630] text-white font-display font-semibold px-6 py-2.5 rounded-full">
+                        Book Trial 🚀
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden w-11 h-11 rounded-xl bg-white border-2 border-ink shadow-[0_3px_0_#1E293B] flex items-center justify-center">
+                    <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t-2 border-ink px-4 py-5 space-y-2 shadow-xl">
+            <a href="#activities" class="mobile-link block px-4 py-3 rounded-xl font-display font-semibold text-lg hover:bg-sun/40">Activities</a>
+            <a href="#timeline" class="mobile-link block px-4 py-3 rounded-xl font-display font-semibold text-lg hover:bg-sun/40">Sample Schedule</a>
+            <a href="#pricing" class="mobile-link block px-4 py-3 rounded-xl font-display font-semibold text-lg hover:bg-sun/40">Pricing</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl font-display font-semibold text-lg hover:bg-sun/40">FAQ</a>
+            <a href="#contact" class="mobile-link btn-3d block text-center mt-3 bg-coral text-white font-display font-semibold py-3 rounded-full">Book Trial 🚀</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. CREATIVE HERO SECTION ==================== -->
+    <section id="home" class="hero-dots relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy Column -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 bg-white border-2 border-ink shadow-[3px_3px_0_#1E293B] px-4 py-1.5 rounded-full mb-6 -rotate-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-mint animate-pulse border border-ink"></span>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide uppercase">Hyderabad & Bangalore Gated Communities</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-ink mb-6">
+                        Turn Your Society Lawn Into a
+                        <span class="relative inline-block px-2">
+                            <span class="relative z-10 text-ink">Screen-Free</span>
+                            <span class="absolute inset-x-0 bottom-1 h-4 sm:h-5 bg-sun -rotate-1 rounded-md z-0 border border-ink/20"></span>
+                        </span>
+                        <span class="text-coral"> Playground!</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-ink/75 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        High-energy weekend fun clubs for kids <strong class="text-ink">ages 4–12</strong>, hosted right inside your gated community's lawn or clubhouse. Zero commute for parents, zero hassle for committees!
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="btn-3d w-full sm:w-auto bg-coral text-white font-display font-semibold text-lg px-8 py-4 rounded-full text-center">
+                            Book a Trial Session ✨
+                        </a>
+                        <a href="#activities" class="btn-3d w-full sm:w-auto bg-white text-ink font-display font-semibold text-lg px-8 py-4 rounded-full text-center">
+                            Explore Themes ↓
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Playful Polaroid Collage Column -->
+                <div class="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[400px] reveal">
+                    <!-- Main Illustrated Community Park Card -->
+                    <div class="neo-card bg-white rounded-3xl p-4 sm:p-5 w-full max-w-sm rotate-1 relative z-10">
+                        <div class="rounded-2xl border-2 border-ink overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-200 p-4">
+                            <!-- Cute SVG Community Park Scene -->
+                            <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sun -->
+                                <circle cx="300" cy="48" r="28" fill="#FFD166" stroke="#1E293B" stroke-width="4"/>
+                                <!-- Clouds -->
+                                <path d="M50 58c-12 0-20-8-20-18s8-18 19-18c4-11 15-18 27-18 15 0 28 11 30 26 9 1 16 8 16 17 0 6-5 11-12 11H50z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                                <!-- Distant Apartment Skyline -->
+                                <rect x="42" y="96" width="46" height="82" rx="4" fill="#DDD6FE" stroke="#1E293B" stroke-width="3.5"/>
+                                <rect x="96" y="78" width="52" height="100" rx="4" fill="#FFE4D6" stroke="#1E293B" stroke-width="3.5"/>
+                                <rect x="158" y="102" width="44" height="76" rx="4" fill="#CCFBF1" stroke="#1E293B" stroke-width="3.5"/>
+                                <!-- Tiny Apartment Windows -->
+                                <rect x="54" y="110" width="8" height="8" rx="1.5" fill="#1E293B"/>
+                                <rect x="70" y="110" width="8" height="8" rx="1.5" fill="#1E293B"/>
+                                <rect x="110" y="92" width="9" height="9" rx="1.5" fill="#1E293B"/>
+                                <rect x="128" y="92" width="9" height="9" rx="1.5" fill="#1E293B"/>
+                                <rect x="110" y="110" width="9" height="9" rx="1.5" fill="#1E293B"/>
+                                <rect x="128" y="110" width="9" height="9" rx="1.5" fill="#1E293B"/>
+                                <!-- Bunting Flags -->
+                                <path d="M18 135 Q180 165 342 128" fill="none" stroke="#1E293B" stroke-width="3"/>
+                                <polygon points="60,141 78,144 68,162" fill="#FF6B4A" stroke="#1E293B" stroke-width="2.5"/>
+                                <polygon points="118,149 136,150 126,168" fill="#FFD166" stroke="#1E293B" stroke-width="2.5"/>
+                                <polygon points="178,151 196,150 187,169" fill="#06D6A0" stroke="#1E293B" stroke-width="2.5"/>
+                                <polygon points="238,146 256,144 248,163" fill="#8B5CF6" stroke="#1E293B" stroke-width="2.5"/>
+                                <!-- Green Lawn -->
+                                <path d="M0 170 Q90 156 180 168 T360 164 L360 220 L0 220 Z" fill="#06D6A0" stroke="#1E293B" stroke-width="4"/>
+                                <!-- Playground Ball & Cones -->
+                                <circle cx="132" cy="186" r="14" fill="#FF6B4A" stroke="#1E293B" stroke-width="3.5"/>
+                                <path d="M122 180 Q132 188 142 180" fill="none" stroke="#FFD166" stroke-width="3"/>
+                                <polygon points="240,198 254,166 268,198" fill="#FFD166" stroke="#1E293B" stroke-width="3.5"/>
+                                <rect x="234" y="196" width="40" height="8" rx="4" fill="#FF6B4A" stroke="#1E293B" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <div class="pt-4 pb-1 flex items-center justify-between">
+                            <div>
+                                <div class="font-display font-bold text-lg text-ink">Saturday 5 PM Club</div>
+                                <div class="text-xs font-semibold text-ink/60">Right inside your gate!</div>
+                            </div>
+                            <span class="text-2xl">🎉</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Stat Badge 1 -->
+                    <div class="float-1 absolute -top-2 left-0 sm:left-4 z-20 bg-sun border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl px-4 py-2.5 flex items-center gap-2">
+                        <span class="text-xl">⚡</span>
+                        <span class="font-display font-bold text-sm text-ink">Zero Setup Hassle</span>
+                    </div>
+
+                    <!-- Floating Stat Badge 2 -->
+                    <div class="float-2 absolute bottom-4 -left-2 sm:left-2 z-20 bg-mint border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl px-4 py-2.5 flex items-center gap-2">
+                        <span class="text-xl">⏱️</span>
+                        <span class="font-display font-bold text-sm text-ink">2.5–3 Hrs Real Play</span>
+                    </div>
+
+                    <!-- Floating Stat Badge 3 -->
+                    <div class="float-3 absolute -bottom-3 right-0 sm:right-2 z-20 bg-lilac text-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl px-4 py-2.5 flex items-center gap-2">
+                        <span class="text-xl">🎲</span>
+                        <span class="font-display font-bold text-sm">50+ Rotating Games</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MARQUEE TICKER BANNER ==================== -->
+    <div class="marquee-wrapper bg-ink text-sun border-y-4 border-ink py-4 overflow-hidden select-none">
+        <div class="marquee-track font-display font-bold text-xl sm:text-2xl tracking-wider">
+            <span class="px-6">TREASURE HUNTS <span class="text-coral">•</span> DIY SLIME & CLAY <span class="text-mint">•</span> TUG OF WAR <span class="text-lilac">•</span> FAMILY QUIZ NIGHT <span class="text-coral">•</span> MINI OLYMPICS <span class="text-mint">•</span> ZERO SCREENS <span class="text-lilac">•</span></span>
+            <span class="px-6">TREASURE HUNTS <span class="text-coral">•</span> DIY SLIME & CLAY <span class="text-mint">•</span> TUG OF WAR <span class="text-lilac">•</span> FAMILY QUIZ NIGHT <span class="text-coral">•</span> MINI OLYMPICS <span class="text-mint">•</span> ZERO SCREENS <span class="text-lilac">•</span></span>
+        </div>
+    </div>
+
+    <!-- ==================== 4. INTERACTIVE "PICK YOUR WEEKEND VIBE" ==================== -->
+    <section id="activities" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="inline-block bg-lilac/15 text-lilac border-2 border-lilac font-display font-bold text-sm px-4 py-1 rounded-full mb-3">
+                    50+ Rotating Themes
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-4">
+                    Pick Your Weekend Vibe
+                </h2>
+                <p class="text-ink/70 text-lg font-medium">
+                    Tap a filter below to explore our screen-free activities. Click any card to peek inside!
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button data-filter="all" class="filter-tab btn-3d bg-ink text-white font-display font-semibold px-5 py-2.5 rounded-full text-sm sm:text-base">
+                    All Vibes
+                </button>
+                <button data-filter="outdoor" class="filter-tab btn-3d bg-white text-ink font-display font-semibold px-5 py-2.5 rounded-full text-sm sm:text-base">
+                    🏃 Outdoor Action
+                </button>
+                <button data-filter="diy" class="filter-tab btn-3d bg-white text-ink font-display font-semibold px-5 py-2.5 rounded-full text-sm sm:text-base">
+                    🎨 Creative DIY
+                </button>
+                <button data-filter="theme" class="filter-tab btn-3d bg-white text-ink font-display font-semibold px-5 py-2.5 rounded-full text-sm sm:text-base">
+                    🎪 Theme Nights
+                </button>
+            </div>
+
+            <!-- Activity Cards Grid -->
+            <div id="activity-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards rendered dynamically by JS for clean interactivity -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic Wavy Divider -->
+    <div class="w-full overflow-hidden leading-none bg-cream">
+        <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16">
+            <path d="M0 32C180 72 360 0 540 32C720 64 900 4 1080 34C1260 64 1380 18 1440 30V70H0V32Z" fill="#FEF3C7"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 5. SATURDAY EVENING TIMELINE ==================== -->
+    <section id="timeline" class="py-20 lg:py-24 bg-[#FEF3C7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="inline-block bg-coral text-white border-2 border-ink font-display font-bold text-sm px-4 py-1 rounded-full mb-3 -rotate-1">
+                    Zero Chaos, Total Flow
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-4">
+                    A Typical Saturday Evening
+                </h2>
+                <p class="text-ink/75 text-lg font-medium">
+                    Every session is thoughtfully paced so kids burn energy early and wind down happy.
+                </p>
+            </div>
+
+            <div class="relative grid grid-cols-1 md:grid-cols-5 gap-6 reveal">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-9 left-8 right-8 h-1.5 bg-ink rounded-full z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:text-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-white border-2 border-ink shadow-[0_4px_0_#1E293B] flex items-center justify-center text-2xl">
+                        🧰
+                    </div>
+                    <div class="bg-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl p-4 w-full">
+                        <div class="font-display font-bold text-coral text-sm">4:30 PM</div>
+                        <div class="font-display font-bold text-ink text-lg mt-0.5">Quick Setup</div>
+                        <p class="text-xs text-ink/70 mt-1">Cones, mats, speakers & DIY stations arranged neatly.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:text-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-mint border-2 border-ink shadow-[0_4px_0_#1E293B] flex items-center justify-center text-2xl">
+                        🤸
+                    </div>
+                    <div class="bg-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl p-4 w-full">
+                        <div class="font-display font-bold text-coral text-sm">5:00 PM</div>
+                        <div class="font-display font-bold text-ink text-lg mt-0.5">Warm-up</div>
+                        <p class="text-xs text-ink/70 mt-1">High-energy music & silly icebreaker games.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:text-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-coral text-white border-2 border-ink shadow-[0_4px_0_#1E293B] flex items-center justify-center text-2xl">
+                        🏆
+                    </div>
+                    <div class="bg-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl p-4 w-full">
+                        <div class="font-display font-bold text-coral text-sm">5:45 PM</div>
+                        <div class="font-display font-bold text-ink text-lg mt-0.5">Main Challenge</div>
+                        <p class="text-xs text-ink/70 mt-1">Team treasure hunts, relays or obstacle rounds.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:text-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-lilac text-white border-2 border-ink shadow-[0_4px_0_#1E293B] flex items-center justify-center text-2xl">
+                        🎨
+                    </div>
+                    <div class="bg-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl p-4 w-full">
+                        <div class="font-display font-bold text-coral text-sm">6:45 PM</div>
+                        <div class="font-display font-bold text-ink text-lg mt-0.5">DIY Cool Down</div>
+                        <p class="text-xs text-ink/70 mt-1">Calm craft making & take-home creations.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:text-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sun border-2 border-ink shadow-[0_4px_0_#1E293B] flex items-center justify-center text-2xl">
+                        🎁
+                    </div>
+                    <div class="bg-white border-2 border-ink shadow-[4px_4px_0_#1E293B] rounded-2xl p-4 w-full">
+                        <div class="font-display font-bold text-coral text-sm">7:30 PM</div>
+                        <div class="font-display font-bold text-ink text-lg mt-0.5">Awards & Goodies</div>
+                        <p class="text-xs text-ink/70 mt-1">Stickers, prizes, group photo & tidy cleanup.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic Wavy Divider -->
+    <div class="w-full overflow-hidden leading-none bg-[#FEF3C7]">
+        <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16">
+            <path d="M0 36C220 0 420 68 680 28C940 -8 1180 62 1440 24V70H0V36Z" fill="#FFFBF2"/>
+        </svg>
+    </div>
+
+    <!-- ==================== 6. WHY COMMITTEES LOVE US ==================== -->
+    <section class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-4">
+                    Why Committees Love Us
+                </h2>
+                <p class="text-ink/70 text-lg font-medium">
+                    Built for busy MC members and culture committees who want happy residents with zero headache.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <div class="neo-card bg-[#FFEFE9] rounded-3xl p-8 -rotate-1 hover:rotate-0">
+                    <div class="w-14 h-14 rounded-2xl bg-coral text-white border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-[3px_3px_0_#1E293B]">
+                        🎒
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-ink mb-3">We Bring Everything</h3>
+                    <p class="text-ink/75 font-medium leading-relaxed">
+                        Props, craft kits, Bluetooth speakers, prizes, mats, and trash bags — we arrive self-sufficient and leave your lawn spotless.
+                    </p>
+                </div>
+
+                <div class="neo-card bg-[#E6FBF4] rounded-3xl p-8 rotate-1 hover:rotate-0">
+                    <div class="w-14 h-14 rounded-2xl bg-mint text-ink border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-[3px_3px_0_#1E293B]">
+                        🛡️
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-ink mb-3">Safety-First Trained Hosts</h3>
+                    <p class="text-ink/75 font-medium leading-relaxed">
+                        Verified, energetic coordinators manage age-grouped play with non-toxic materials and a basic first-aid kit on site.
+                    </p>
+                </div>
+
+                <div class="neo-card bg-[#F2ECFF] rounded-3xl p-8 -rotate-1 hover:rotate-0">
+                    <div class="w-14 h-14 rounded-2xl bg-lilac text-white border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-[3px_3px_0_#1E293B]">
+                        📅
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-ink mb-3">Consistent Weekly Calendar</h3>
+                    <p class="text-ink/75 font-medium leading-relaxed">
+                        Ready-to-share posters for MyGate & WhatsApp every week so you never have to scramble for new weekend vendors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. PRICING & INTERACTIVE ESTIMATOR ==================== -->
+    <section id="pricing" class="py-20 lg:py-24 bg-[#E6FBF4] border-y-2 border-ink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block bg-sun text-ink border-2 border-ink font-display font-bold text-sm px-4 py-1 rounded-full mb-3">
+                    Simple & Transparent
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-4">
+                    Pricing & Instant Estimator
+                </h2>
+                <p class="text-ink/75 text-lg font-medium">
+                    Slide to see how many kids might join and get the best package recommendation immediately.
+                </p>
+            </div>
+
+            <!-- Interactive Slider Estimator -->
+            <div class="neo-card bg-white rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto mb-14 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <label for="kids-slider" class="font-display font-bold text-xl text-ink">
+                        How many kids expected?
+                    </label>
+                    <span id="kids-count-badge" class="inline-block bg-coral text-white border-2 border-ink font-display font-bold text-xl px-4 py-1 rounded-full shadow-[2px_2px_0_#1E293B]">
+                        40 Kids
+                    </span>
+                </div>
+                <input type="range" id="kids-slider" min="20" max="80" step="5" value="40" class="neo-slider mb-3">
+                <div class="flex justify-between text-xs font-bold text-ink/50 mb-6">
+                    <span>20 kids</span>
+                    <span>50 kids</span>
+                    <span>80 kids</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t-2 border-dashed border-ink/20">
+                    <div class="bg-[#FFFBF2] border-2 border-ink rounded-2xl p-4">
+                        <div class="text-xs font-bold uppercase text-ink/60 mb-1">Recommended Option</div>
+                        <div id="rec-package-name" class="font-display font-bold text-xl text-lilac">Per-Kid Ticket Model</div>
+                    </div>
+                    <div class="bg-[#FEF3C7] border-2 border-ink rounded-2xl p-4">
+                        <div class="text-xs font-bold uppercase text-ink/60 mb-1">Est. Per-Kid Cost</div>
+                        <div id="rec-per-kid" class="font-display font-bold text-2xl text-ink">₹250 <span class="text-sm font-semibold text-ink/60">/ kid</span></div>
+                    </div>
+                </div>
+                <p id="rec-note" class="text-sm font-medium text-ink/70 mt-4 text-center"></p>
+            </div>
+
+            <!-- Side-by-Side Comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto reveal">
+                <!-- Flat Community Package -->
+                <div class="neo-card bg-ink text-white rounded-3xl p-8 sm:p-10 flex flex-col relative">
+                    <span class="absolute -top-4 right-6 bg-sun text-ink border-2 border-ink font-display font-bold text-xs uppercase px-4 py-1.5 rounded-full shadow-[2px_2px_0_#1E293B]">
+                        Best for 45+ Kids
+                    </span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl mb-2">Flat Community Package</h3>
+                    <p class="text-white/75 mb-6">Association sponsors one fixed fee — every kid enters free!</p>
+                    <div class="font-display font-bold text-4xl sm:text-5xl text-sun mb-6">
+                        ₹12,000 <span class="text-lg text-white/60 font-medium">/ session</span>
+                    </div>
+                    <ul class="space-y-3 text-white/90 font-medium mb-8 flex-grow">
+                        <li>✓ Up to 50 kids (extra kids @ ₹150/kid)</li>
+                        <li>✓ 2.5–3 hours of fully hosted fun</li>
+                        <li>✓ All DIY kits, games, sound & prizes included</li>
+                        <li>✓ Zero individual ticket collection hassle</li>
+                    </ul>
+                    <button type="button" onclick="chooseModel('Flat Community Package')" class="btn-3d w-full bg-coral text-white font-display font-bold py-4 rounded-full">
+                        Choose Flat Package
+                    </button>
+                </div>
+
+                <!-- Per-Kid Ticket Model -->
+                <div class="neo-card bg-white rounded-3xl p-8 sm:p-10 flex flex-col">
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink mb-2">Per-Kid Ticket Model</h3>
+                    <p class="text-ink/70 mb-6">Zero cost to the association — parents pay per participating child.</p>
+                    <div class="font-display font-bold text-4xl sm:text-5xl text-coral mb-6">
+                        ₹250 <span class="text-lg text-ink/50 font-medium">/ kid</span>
+                    </div>
+                    <ul class="space-y-3 text-ink/80 font-medium mb-8 flex-grow">
+                        <li>✓ Minimum 20 kids to run a session</li>
+                        <li>✓ Ready MyGate & WhatsApp promo posters</li>
+                        <li>✓ Take-home DIY project for every child</li>
+                        <li>✓ Perfect for trial weekends</li>
+                    </ul>
+                    <button type="button" onclick="chooseModel('Per-Kid Ticket Model')" class="btn-3d w-full bg-sun text-ink font-display font-bold py-4 rounded-full">
+                        Launch Ticketed Event
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. INTERACTIVE FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-20 lg:py-24 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mb-3">
+                    Quick Committee FAQs
+                </h2>
+                <p class="text-ink/70 text-lg font-medium">Everything societies usually ask before booking a trial.</p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <div class="faq-item neo-card bg-white rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between text-left p-6 font-display font-bold text-lg sm:text-xl text-ink">
+                        What if it rains on our booked weekend?
+                        <span class="faq-icon text-2xl text-coral transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6 text-ink/75 font-medium">
+                        <p class="pb-6">No worries! We seamlessly shift the session indoors to your clubhouse hall or stilt area with exciting DIY workshops, team quizzes, and indoor relay challenges—or reschedule for free.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item neo-card bg-white rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between text-left p-6 font-display font-bold text-lg sm:text-xl text-ink">
+                        Which age groups can join?
+                        <span class="faq-icon text-2xl text-coral transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6 text-ink/75 font-medium">
+                        <p class="pb-6">Our core sessions are designed for ages 4–12. For larger groups, we split kids into Juniors (4–7 yrs) and Seniors (8–12 yrs) so every challenge feels fun, fair, and safe.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item neo-card bg-white rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between text-left p-6 font-display font-bold text-lg sm:text-xl text-ink">
+                        How much space do you need?
+                        <span class="faq-icon text-2xl text-coral transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6 text-ink/75 font-medium">
+                        <p class="pb-6">Any standard society lawn, amphitheatre, basketball court edge, or clubhouse hall works great. Just a power socket (optional for speakers) and access to drinking water is enough!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item neo-card bg-white rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between text-left p-6 font-display font-bold text-lg sm:text-xl text-ink">
+                        Who handles cleanup after the DIY activities?
+                        <span class="faq-icon text-2xl text-coral transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer px-6 text-ink/75 font-medium">
+                        <p class="pb-6">We do! We lay down protective mats before any clay, slime, or paint workshop and carry our own trash bags so your housekeeping team has zero extra work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. WHATSAPP BOOKING FORM & FOOTER ==================== -->
+    <section id="contact" class="py-20 lg:py-24 bg-[#FFEFE9] border-t-2 border-ink">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+                <div class="lg:col-span-5">
+                    <span class="inline-block bg-sun text-ink border-2 border-ink font-display font-bold text-sm px-4 py-1 rounded-full mb-4 -rotate-1">
+                        Limited Weekend Slots
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mb-4">
+                        Let's Plan Your First Trial Weekend!
+                    </h2>
+                    <p class="text-ink/75 font-medium text-lg leading-relaxed mb-6">
+                        Fill in the quick details and hit send. It opens WhatsApp directly with a neat pre-filled message for our Hyderabad & Bangalore team.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <a href="https://wa.me/918985816226" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-white border-2 border-ink rounded-2xl px-4 py-3 shadow-[4px_4px_0_#1E293B] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#1E293B] transition-all">
+                            <span class="text-2xl">📞</span>
+                            <div>
+                                <div class="text-xs font-bold uppercase text-ink/50">Phone / WhatsApp</div>
+                                <div class="font-display font-bold text-base text-ink">+91 8985816226</div>
+                            </div>
+                        </a>
+                        <a href="mailto:kanalaatchuthananda@gmail.com" class="flex items-center gap-3 bg-white border-2 border-ink rounded-2xl px-4 py-3 shadow-[4px_4px_0_#1E293B] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#1E293B] transition-all">
+                            <span class="text-2xl">✉️</span>
+                            <div>
+                                <div class="text-xs font-bold uppercase text-ink/50">Email Us</div>
+                                <div class="font-display font-bold text-sm sm:text-base text-ink break-all">kanalaatchuthananda@gmail.com</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="inline-flex items-center gap-3 bg-sun/60 border-2 border-ink rounded-2xl px-4 py-2.5 shadow-[3px_3px_0_#1E293B]">
+                        <span class="text-xl">💬</span>
+                        <span class="font-display font-semibold text-sm text-ink">Avg. reply time: under 15 mins</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="whatsapp-form" class="neo-card bg-white rounded-3xl p-6 sm:p-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="userName" class="block text-sm font-bold text-ink mb-1">Your Name *</label>
+                                <input type="text" id="userName" required placeholder="e.g., Rohan / Priya"
+                                       class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral">
+                            </div>
+                            <div>
+                                <label for="societyName" class="block text-sm font-bold text-ink mb-1">Society Name *</label>
+                                <input type="text" id="societyName" required placeholder="e.g., My Home Avatar"
+                                       class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="city" class="block text-sm font-bold text-ink mb-1">City</label>
+                                <select id="city" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none">
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="modelPref" class="block text-sm font-bold text-ink mb-1">Model Preference</label>
+                                <select id="modelPref" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none">
+                                    <option value="Free Trial Session">Free Trial Session</option>
+                                    <option value="Flat Community Package">Flat Community Package</option>
+                                    <option value="Per-Kid Ticket Model">Per-Kid Ticket Model</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="preferredWeekend" class="block text-sm font-bold text-ink mb-1">Preferred Weekend / Slot</label>
+                            <input type="text" id="preferredWeekend" placeholder="e.g., Next Saturday Evening (5 PM)"
+                                   class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-coral">
+                        </div>
+
+                        <button type="submit" class="btn-3d w-full bg-mint hover:bg-[#05c290] text-ink font-display font-bold text-lg py-4 rounded-full flex items-center justify-center gap-2 mt-2">
+                            <span>Send Inquiry on WhatsApp</span>
+                            <span class="text-xl">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-ink text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3.5 h-3.5 rounded-full bg-coral inline-block"></span>
+                    <span class="font-display font-bold text-2xl">Khel<span class="text-sun">Verve</span></span>
+                </div>
+                <p class="text-sm text-white/70 text-center md:text-left">
+                    Screen-free weekend kids' club for gated communities in Hyderabad & Bangalore.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-sm font-medium text-white/80">
+                <a href="https://wa.me/918985816226" target="_blank" rel="noopener noreferrer" class="hover:text-sun transition-colors">📞 +91 8985816226</a>
+                <span class="hidden sm:inline text-white/30">|</span>
+                <a href="mailto:kanalaatchuthananda@gmail.com" class="hover:text-sun transition-colors">✉️ kanalaatchuthananda@gmail.com</a>
+            </div>
+            <p class="text-xs text-white/50 text-center md:text-right">
+                © 2026 KhelVerve. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // KhelVerve Official WhatsApp Business Number
+        const WHATSAPP_NUMBER = '918985816226';
+
+        // ---- 1. Mobile Menu Toggle ----
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ---- 2. Interactive "Pick Your Weekend Vibe" Data & Filtering ----
+        const activities = [
+            {
+                title: 'Society Treasure Hunt',
+                category: 'outdoor',
+                emoji: '🗺️',
+                image: 'https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-orange-200 to-amber-300',
+                bg: 'bg-[#FFEFE9]',
+                accent: 'bg-coral text-white',
+                age: '6–12 yrs',
+                energy: 95,
+                skills: 'Teamwork, problem solving & speed',
+                included: 'Printed clue maps, safety flags, team badges & winner medals.'
+            },
+            {
+                title: 'Mini Olympics & Tug of War',
+                category: 'outdoor',
+                emoji: '🏅',
+                image: 'https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-emerald-200 to-teal-300',
+                bg: 'bg-[#E6FBF4]',
+                accent: 'bg-mint text-ink',
+                age: '4–12 yrs',
+                energy: 100,
+                skills: 'Agility, sportsmanship & stamina',
+                included: 'Cones, hoops, heavy-duty rope, relay batons & podium ribbons.'
+            },
+            {
+                title: 'Obstacle Course Dash',
+                category: 'outdoor',
+                emoji: '🚧',
+                image: 'https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-sky-200 to-emerald-200',
+                bg: 'bg-[#E6FBF4]',
+                accent: 'bg-mint text-ink',
+                age: '5–12 yrs',
+                energy: 90,
+                skills: 'Balance, coordination & confidence',
+                included: 'Hurdles, agility ladders, soft tunnels, timers & finisher stickers.'
+            },
+            {
+                title: 'DIY Slime & Clay Lab',
+                category: 'diy',
+                emoji: '🧪',
+                image: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-violet-200 to-purple-300',
+                bg: 'bg-[#F2ECFF]',
+                accent: 'bg-lilac text-white',
+                age: '4–11 yrs',
+                energy: 45,
+                skills: 'Focus, fine motor skills & creativity',
+                included: 'Non-toxic slime kits, air-dry clay, glitters, mats & take-home jars.'
+            },
+            {
+                title: 'Tote Bag & Canvas Art',
+                category: 'diy',
+                emoji: '🎨',
+                image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-amber-200 to-yellow-300',
+                bg: 'bg-[#FEF3C7]',
+                accent: 'bg-sun text-ink',
+                age: '5–12 yrs',
+                energy: 35,
+                skills: 'Color sense, patience & self-expression',
+                included: 'Cotton totes, fabric paints, brushes, stencils & aprons.'
+            },
+            {
+                title: 'Family Quiz & Karaoke Night',
+                category: 'theme',
+                emoji: '🎤',
+                image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-rose-200 to-orange-200',
+                bg: 'bg-[#FFEFE9]',
+                accent: 'bg-coral text-white',
+                age: 'All Ages',
+                energy: 75,
+                skills: 'Confidence, bonding & general knowledge',
+                included: 'Host MC, sound system, wireless mics, buzzers & goodies.'
+            },
+            {
+                title: 'Glow Mini Carnival',
+                category: 'theme',
+                emoji: '🎪',
+                image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-fuchsia-200 to-indigo-200',
+                bg: 'bg-[#F2ECFF]',
+                accent: 'bg-lilac text-white',
+                age: '4–12 yrs',
+                energy: 85,
+                skills: 'Social play & hand-eye coordination',
+                included: 'Ring toss, balloon darts, spin-the-wheel & prize counter.'
+            },
+            {
+                title: 'Puppet Show & Storytelling',
+                category: 'theme',
+                emoji: '🎭',
+                image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80',
+                fallback: 'from-yellow-200 to-orange-200',
+                bg: 'bg-[#FEF3C7]',
+                accent: 'bg-sun text-ink',
+                age: '4–9 yrs',
+                energy: 50,
+                skills: 'Imagination, listening & expression',
+                included: 'Interactive puppet stage, themed props, sound effects & bookmarks.'
+            }
+        ];
+
+        const activityGrid = document.getElementById('activity-grid');
+        function renderActivities(filter) {
+            const list = filter === 'all' ? activities : activities.filter(a => a.category === filter);
+            activityGrid.innerHTML = list.map(item => `
+                <div class="activity-card group neo-card ${item.bg} rounded-3xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between" onclick="this.querySelector('.card-extra').classList.toggle('hidden')">
+                    <div>
+                        <!-- Vibrant Photo Banner with Hover Zoom & Fallback Gradient -->
+                        <div class="relative w-full h-44 rounded-2xl border-2 border-ink overflow-hidden mb-4 bg-gradient-to-br ${item.fallback} flex items-center justify-center">
+                            <span class="text-5xl select-none">${item.emoji}</span>
+                            <img src="${item.image}"
+                                 alt="${item.title}"
+                                 loading="lazy"
+                                 onerror="this.style.display='none'"
+                                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110">
+                            <span class="${item.accent} absolute top-3 right-3 border-2 border-ink font-display font-bold text-xs px-3 py-1 rounded-full shadow-[2px_2px_0_#1E293B]">${item.age}</span>
+                        </div>
+                        <div class="px-1">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink mb-3">${item.emoji} ${item.title}</h3>
+                            <!-- Energy Bar -->
+                            <div class="mb-3">
+                                <div class="flex justify-between text-xs font-bold text-ink/70 mb-1">
+                                    <span>Energy Level</span>
+                                    <span>${item.energy}%</span>
+                                </div>
+                                <div class="w-full h-3 bg-white border-2 border-ink rounded-full overflow-hidden">
+                                    <div class="h-full bg-coral rounded-full" style="width: ${item.energy}%"></div>
+                                </div>
+                            </div>
+                            <p class="text-sm font-semibold text-ink/75"><span class="text-ink">Skills:</span> ${item.skills}</p>
+                        </div>
+                    </div>
+                    <!-- Expandable Details -->
+                    <div class="card-extra hidden mt-4 mx-1 pt-3 border-t-2 border-dashed border-ink/25 text-sm font-medium text-ink/80">
+                        <strong class="text-ink">What's Included:</strong> ${item.included}
+                    </div>
+                    <div class="mt-4 px-1 text-xs font-bold text-ink/50 flex items-center gap-1">
+                        <span>Tap to see what's included</span> ↓
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderActivities('all');
+
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(b => {
+                    b.classList.remove('bg-ink', 'text-white');
+                    b.classList.add('bg-white', 'text-ink');
+                });
+                btn.classList.remove('bg-white', 'text-ink');
+                btn.classList.add('bg-ink', 'text-white');
+                renderActivities(btn.dataset.filter);
+            });
+        });
+
+        // ---- 3. Interactive Pricing Estimator Slider ----
+        const slider = document.getElementById('kids-slider');
+        const kidsBadge = document.getElementById('kids-count-badge');
+        const recPackage = document.getElementById('rec-package-name');
+        const recPerKid = document.getElementById('rec-per-kid');
+        const recNote = document.getElementById('rec-note');
+
+        function updateEstimator() {
+            const count = Number(slider.value);
+            kidsBadge.textContent = `${count} Kids`;
+            if (count >= 45) {
+                const extra = Math.max(0, count - 50) * 150;
+                const total = 12000 + extra;
+                const perKid = Math.round(total / count);
+                recPackage.textContent = 'Flat Community Package';
+                recPackage.className = 'font-display font-bold text-xl text-coral';
+                recPerKid.innerHTML = `₹${perKid} <span class="text-sm font-semibold text-ink/60">/ kid</span>`;
+                recNote.textContent = `At ${count} kids, the Flat Package (₹${total.toLocaleString('en-IN')}) saves your society money!`;
+            } else {
+                recPackage.textContent = 'Per-Kid Ticket Model';
+                recPackage.className = 'font-display font-bold text-xl text-lilac';
+                recPerKid.innerHTML = `₹250 <span class="text-sm font-semibold text-ink/60">/ kid</span>`;
+                recNote.textContent = `With ${count} kids, parents pay per ticket — zero budget needed from the association!`;
+            }
+        }
+        slider.addEventListener('input', updateEstimator);
+        updateEstimator();
+
+        function chooseModel(modelName) {
+            document.getElementById('modelPref').value = modelName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---- 4. FAQ Accordion ----
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                trigger.closest('.faq-item').classList.toggle('open');
+            });
+        });
+
+        // ---- 5. Scroll Reveal Observer ----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ---- 6. WhatsApp Booking Form ----
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            const society = document.getElementById('societyName').value.trim();
+            const city = document.getElementById('city').value;
+            const model = document.getElementById('modelPref').value;
+            const weekend = document.getElementById('preferredWeekend').value.trim() || 'Flexible';
+
+            const message =
+                `Hi KhelVerve! We'd love to bring a screen-free weekend fun session to our community.\n\n` +
+                `*Name:* ${name}\n` +
+                `*Society:* ${society}\n` +
+                `*City:* ${city}\n` +
+                `*Model Preference:* ${model}\n` +
+                `*Preferred Weekend:* ${weekend}`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
